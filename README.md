@@ -137,7 +137,7 @@ wp compatwise check --php=8.6 --format=json
 ## Development
 
 ```bash
-git clone https://github.com/DigitalPritam1/compatwise.git
+git clone https://github.com/ReadyMadeWP/compatwise.git
 cd compatwise
 
 # A local test site with the plugin mounted (no Docker needed)
