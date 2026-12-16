@@ -87,3 +87,7 @@ Thumbs.db
 /CODE_OF_CONDUCT.md
 /CONTRIBUTING.md
 /SECURITY.md
+
+# Not shipped in the plugin zip (matches the reviewed 1.1.0 package)
+/CHANGELOG.md
+/LICENSE

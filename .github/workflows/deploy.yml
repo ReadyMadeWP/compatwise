@@ -1,0 +1,85 @@
+# Deploys a release to the WordPress.org plugin directory (SVN).
+# Run it by pushing a tag that equals the plugin version, e.g. 1.1.1.
+# Needs repository secrets SVN_USERNAME and SVN_PASSWORD (WordPress.org SVN password).
+name: Deploy to WordPress.org
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build and check only, do not commit to SVN'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wporg-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check secrets
+        if: github.event_name == 'push'
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          if [ -z "$SVN_USERNAME" ] || [ -z "$SVN_PASSWORD" ]; then
+            echo "::error::Add the SVN_USERNAME and SVN_PASSWORD repository secrets first."
+            exit 1
+          fi
+
+      - name: Check versions match the tag
+        id: version
+        run: |
+          source .github/scripts/lib.sh
+          file=$(main_plugin_file)
+          header=$(header_version "$file")
+          stable=$(sed -nE 's/^Stable tag:[[:space:]]*([^[:space:]]+).*/\1/Ip' readme.txt | head -n 1)
+          constant=$(sed -nE "s/.*define\( *'COMPATWISE_VERSION', *'([^']+)'.*/\1/p" "$file" | head -n 1)
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then tag="${GITHUB_REF_NAME}"; else tag="$header"; fi
+          echo "tag=$tag header=$header stable=$stable constant=$constant"
+          for v in "$header" "$stable" "$constant"; do
+            if [ "$v" != "$tag" ]; then
+              echo "::error::Version mismatch. Tag $tag, header $header, Stable tag $stable, constant $constant. They must all be equal."
+              exit 1
+            fi
+          done
+          echo "version=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Build the package
+        run: |
+          source .github/scripts/lib.sh
+          build_package "$RUNNER_TEMP/build"
+          echo "Files in the package:"
+          (cd "$RUNNER_TEMP/build" && find . -type f | sort)
+
+      - name: Deploy to WordPress.org
+        id: deploy
+        uses: 10up/action-wordpress-plugin-deploy@2.3.0
+        with:
+          generate-zip: true
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: compatwise
+          VERSION: ${{ steps.version.outputs.version }}
+          BUILD_DIR: ${{ runner.temp }}/build
+          ASSETS_DIR: .wordpress-org
+
+      - name: Attach the zip to a GitHub release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v3.0.6
+        with:
+          files: ${{ steps.deploy.outputs.zip-path }}
+          generate_release_notes: true

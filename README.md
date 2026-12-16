@@ -158,6 +158,16 @@ bash bin/presubmit/run.sh
 - Follow the [WordPress Coding Standards](https://developer.wordpress.org/coding-standards/). Escape output, sanitise input, check capabilities and nonces.
 - See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
+## Releasing (maintainers)
+
+Releases go to WordPress.org from GitHub Actions.
+
+1. Bump the version in `compatwise.php` (header and `COMPATWISE_VERSION`) and `Stable tag` in `readme.txt`, and add a changelog entry.
+2. Push a tag equal to that version, for example `git tag 1.1.1 && git push origin 1.1.1`.
+3. The **Deploy to WordPress.org** workflow checks that all versions match, builds the package from `.distignore`, commits trunk and the new tag to SVN, and attaches the zip to a GitHub release.
+
+Banners, icons and screenshots in `.wordpress-org/` update on their own when they change on `main`. The repository needs the `SVN_USERNAME` and `SVN_PASSWORD` secrets.
+
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).
