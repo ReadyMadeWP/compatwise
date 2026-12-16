@@ -8,12 +8,19 @@
 Check if your plugins and themes will work on PHP 8.4, 8.5, 8.6 and the latest WordPress. Spot closed, abandoned and outdated plugins early.</p>
 
 <p>
-<img src="https://img.shields.io/badge/version-1.1.0-16A34A?style=flat-square" alt="Version">
-<img src="https://img.shields.io/badge/WordPress-6.6%2B-1e1b24?style=flat-square" alt="Requires WordPress 6.6+">
-<img src="https://img.shields.io/badge/tested%20up%20to-7.2-1e1b24?style=flat-square" alt="Tested up to 7.2">
-<img src="https://img.shields.io/badge/PHP-7.4%2B-1e1b24?style=flat-square" alt="Requires PHP 7.4+">
+<a href="https://wordpress.org/plugins/compatwise/"><img src="https://img.shields.io/wordpress/plugin/v/compatwise?style=flat-square&label=WordPress.org&color=16A34A" alt="WordPress.org version"></a>
+<a href="https://wordpress.org/plugins/compatwise/"><img src="https://img.shields.io/wordpress/plugin/installs/compatwise?style=flat-square&color=1e1b24" alt="Active installs"></a>
+<a href="https://wordpress.org/plugins/compatwise/"><img src="https://img.shields.io/wordpress/plugin/dt/compatwise?style=flat-square&color=1e1b24" alt="Downloads"></a>
+<a href="https://wordpress.org/support/plugin/compatwise/reviews/"><img src="https://img.shields.io/wordpress/plugin/stars/compatwise?style=flat-square&color=1e1b24" alt="Rating"></a>
+<a href="https://wordpress.org/plugins/compatwise/"><img src="https://img.shields.io/wordpress/plugin/tested/compatwise?style=flat-square&color=1e1b24" alt="Tested up to"></a>
+<a href="https://wordpress.org/plugins/compatwise/"><img src="https://img.shields.io/wordpress/plugin/required-php/compatwise?style=flat-square&color=1e1b24" alt="Requires PHP"></a>
 <img src="https://img.shields.io/badge/Plugin%20Check-0%20errors-16A34A?style=flat-square" alt="Plugin Check: 0 errors, 0 warnings">
-<img src="https://img.shields.io/badge/license-GPLv2%2B-1e1b24?style=flat-square" alt="GPLv2 or later">
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-GPLv2%2B-1e1b24?style=flat-square" alt="GPLv2 or later"></a>
+</p>
+
+<p>
+<a href="https://wordpress.org/plugins/compatwise/"><img src="https://img.shields.io/badge/Download-WordPress.org-3858E9?style=for-the-badge&logo=wordpress&logoColor=white" alt="Download from WordPress.org"></a>
+<a href="https://playground.wordpress.net/?plugin=compatwise&networking=yes&url=%2Fwp-admin%2Fadmin.php%3Fpage%3Dcompatwise"><img src="https://img.shields.io/badge/Try%20it-Live%20demo-1e1b24?style=for-the-badge&logo=wordpress&logoColor=white" alt="Try it in WordPress Playground"></a>
 </p>
 
 <p>
@@ -32,7 +39,7 @@ Check if your plugins and themes will work on PHP 8.4, 8.5, 8.6 and the latest W
 
 <img src=".github/assets/banner.png" alt="Compatwise: Will your plugins work on the next PHP?" width="100%">
 
-> **Status:** Submitted to WordPress.org, awaiting review.
+> **Now on WordPress.org:** [wordpress.org/plugins/compatwise](https://wordpress.org/plugins/compatwise/). Install it from **Plugins > Add New** in your dashboard.
 
 ## Why Compatwise
 
@@ -97,7 +104,7 @@ Short batches that never time out, no exec(), Site Health, CSV report and `wp co
 
 ## Quick start
 
-1. Download the latest release zip, or install **Compatwise** from Plugins > Add New once it is listed on WordPress.org.
+1. In your dashboard go to **Plugins > Add New**, search for **Compatwise** and click **Install Now**. Or [download it from WordPress.org](https://wordpress.org/plugins/compatwise/).
 2. Activate it.
 3. Open **Compatwise** in the admin menu and click once. There is nothing to set up.
 
